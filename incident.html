@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nepal Youth Voices // Case Exhibit</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-2: #10161f;
+      --panel: #131b25;
+      --panel-2: #182231;
+      --line: #243244;
+      --text: #eef3f8;
+      --muted: #94a3b8;
+      --muted-2: #64748b;
+
+      --orange: #f59e0b;
+      --orange-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --yellow: #eab308;
+      --yellow-soft: rgba(234, 179, 8, 0.14);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+
+      --ig-bg: #fafafa;
+      --ig-border: #dbdbdb;
+      --ig-text: #111827;
+      --ig-muted: #6b7280;
+      --ig-blue: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: 56px;
+      background: #090d12;
+      border-bottom: 1px solid #161f2b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+    }
+
+    .site-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: white;
+    }
+
+    .site-title span {
+      color: var(--orange);
+    }
+
+    .badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      border: 1px solid #243244;
+      background: #10161f;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .tabs-wrapper {
+      position: sticky;
+      top: 56px;
+      z-index: 190;
+      display: flex;
+      gap: 0;
+      padding: 0 1.5rem;
+      background: #0b0f14;
+      border-bottom: 1px solid #192433;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #5e7086;
+      padding: 14px 20px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: #d0d9e4;
+    }
+
+    .tab-btn.active {
+      color: white;
+      border-bottom-color: white;
+    }
+
+    .tab-btn.danger.active {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Instagram */
+    .ig-shell {
+      min-height: calc(100vh - 110px);
+      display: flex;
+      justify-content: center;
+      background: var(--ig-bg);
+    }
+
+    .ig-phone {
+      width: 420px;
+      max-width: 100%;
+      min-height: 100%;
+      background: var(--ig-bg);
+      border-left: 1px solid var(--ig-border);
+      border-right: 1px solid var(--ig-border);
+    }
+
+    .ig-topbar {
+      position: sticky;
+      top: 110px;
+      z-index: 20;
+      height: 60px;
+      background: white;
+      border-bottom: 1px solid var(--ig-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+
+    .ig-logo {
+      font-family: 'Syne', sans-serif;
+      color: var(--ig-text);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .ig-topbar-icons {
+      display: flex;
+      gap: 14px;
+      color: var(--ig-text);
+      font-size: 1.05rem;
+    }
+
+    .ig-stories {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      background: white;
+      border-bottom: 1px solid var(--ig-border);
+      padding: 14px 14px 12px;
+    }
+
+    .ig-story {
+      text-align: center;
+      min-width: 64px;
+    }
+
+    .ig-story-ring {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ef4444, #8b5cf6);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 6px;
+    }
+
+    .ig-story-inner {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: white;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .ig-story-name {
+      font-size: 0.68rem;
+      color: var(--ig-muted);
+      white-space: nowrap;
+    }
+
+    .ig-hashtag-banner {
+      background: #000000;
+      border-bottom: 1px solid var(--ig-border);
+      padding: 12px 14px;
+    }
+
+    .ig-hashtag-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ig-text);
+      margin-bottom: 2px;
+    }
+
+    .ig-hashtag-count {
+      font-size: 0.76rem;
+      color: var(--ig-muted);
+    }
+
+    .ig-post {
+      background: black;
+      border-bottom: 1px solid var(--ig-border);
+      margin-bottom: 8px;
+    }
+
+    .ig-post-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+    }
+
+    .ig-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: black;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #d946ef, #f97316);
+      flex-shrink: 0;
+    }
+
+    .ig-post-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ig-username {
+      color: var(--ig-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .ig-location {
+      color: var(--ig-muted);
+      font-size: 0.72rem;
+    }
+
+    .ig-more {
+      color: var(--ig-muted);
+      font-size: 1rem;
+    }
+
+    .ig-post-image {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: #f3f4f6;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .ig-infographic {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      color: black;
+    }
+
+    .info-1 { background: linear-gradient(135deg, #1d4ed8, #1e3a8a); }
+    .info-2 { background: linear-gradient(135deg, #0f766e, #115e59); }
+    .info-3 { background: linear-gradient(135deg, #7c2d12, #c2410c); }
+    .info-4 { background: linear-gradient(135deg, #4338ca, #7c3aed); }
+
+    .info-flag {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .info-headline {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.85rem;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 90%;
+    }
+
+    .info-sub {
+      font-size: 0.97rem;
+      line-height: 1.45;
+      color: rgba(4, 0, 0, 0.92);
+      max-width: 95%;
+    }
+
+    .info-tag {
+      align-self: flex-start;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.1);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Instagram dark mode override */
+.ig-shell {
+  min-height: calc(100vh - 110px);
+  display: flex;
+  justify-content: center;
+  background: #000;
+}
+
+.ig-phone {
+  width: 420px;
+  max-width: 100%;
+  min-height: 100%;
+  background: #000;
+  border-left: 1px solid #1f1f1f;
+  border-right: 1px solid #1f1f1f;
+}
+
+.ig-topbar {
+  position: sticky;
+  top: 110px;
+  z-index: 20;
+  height: 60px;
+  background: #000;
+  border-bottom: 1px solid #1f1f1f;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.ig-logo,
+.ig-topbar-icons,
+.ig-username,
+.ig-likes,
+.ig-caption,
+.ig-action {
+  color: #fff;
+}
+
+.ig-location,
+.ig-comments,
+.ig-timestamp,
+.ig-story-name,
+.ig-hashtag-count {
+  color: #a1a1aa;
+}
+
+.ig-stories {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  background: #000;
+  border-bottom: 1px solid #1f1f1f;
+  padding: 14px 14px 12px;
+}
+
+.ig-hashtag-banner {
+  background: #000;
+  border-bottom: 1px solid #1f1f1f;
+  padding: 12px 14px;
+}
+
+.ig-hashtag-title {
+  color: #fff;
+}
+
+.ig-post {
+  background: #000;
+  border-bottom: 1px solid #1f1f1f;
+  margin-bottom: 8px;
+}
+
+.ig-post-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #000;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  border-top: 1px solid #111;
+  border-bottom: 1px solid #111;
+}
+
+.ig-post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #000;
+}
+
+.ig-more {
+  color: #a1a1aa;
+}
+
+.ig-caption {
+  color: #fff;
+}
+
+.ig-hashtags {
+  color: #60a5fa;
+}
+
+    /* Dashboard */
+    .dash-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .dash-alert {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #101722;
+      border: 1px solid #223044;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .dash-alert-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.12);
+      flex-shrink: 0;
+    }
+
+    .dash-alert-text {
+      flex: 1;
+      font-size: 0.9rem;
+      color: #dbe4ef;
+    }
+
+    .dash-alert-badge {
+      white-space: nowrap;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: var(--orange-soft);
+      color: #ffd490;
+      border: 1px solid rgba(245,158,11,0.25);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .dash-stats {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      line-height: 1;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .stat-value.red { color: #fb7185; }
+    .stat-value.orange { color: #fbbf24; }
+    .stat-value.yellow { color: #fde047; }
+
+    .stat-delta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .dash-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .col-8 { grid-column: span 8; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-12 { grid-column: span 12; }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.08rem;
+      line-height: 1.1;
+      font-weight: 800;
+      color: white;
+    }
+
+    .panel-flag {
+      flex-shrink: 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .flag-red {
+      color: #fecaca;
+      background: var(--red-soft);
+      border-color: rgba(239,68,68,0.25);
+    }
+
+    .flag-orange {
+      color: #fed7aa;
+      background: var(--orange-soft);
+      border-color: rgba(245,158,11,0.25);
+    }
+
+    .flag-yellow {
+      color: #fde68a;
+      background: var(--yellow-soft);
+      border-color: rgba(234,179,8,0.25);
+    }
+
+    .chart-explainer {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .chart-explainer strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .risk-meter-wrap {
+      margin-top: 2px;
+    }
+
+    .risk-score-num {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .risk-score-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .risk-bar-wrap {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #1d2735;
+      border: 1px solid #283548;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .risk-bar-fill {
+      width: 76%;
+      height: 100%;
+      background: linear-gradient(90deg, #eab308 0%, #f59e0b 55%, #ef4444 100%);
+      border-radius: 999px;
+    }
+
+    .risk-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted-2);
+    }
+
+    .risk-flags {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .risk-flag {
+      display: grid;
+      grid-template-columns: 38px 1fr 54px;
+      gap: 10px;
+      align-items: center;
+      background: var(--panel-2);
+      border: 1px solid #233246;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .risk-flag-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: #101722;
+      border: 1px solid #243244;
+      font-size: 1rem;
+    }
+
+    .risk-flag-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 3px;
+    }
+
+    .risk-flag-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .risk-flag-score {
+      text-align: right;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .score-orange { color: #fdba74; }
+    .score-yellow { color: #fde68a; }
+
+    .fp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      font-size: 0.81rem;
+    }
+
+    .fp-table th,
+    .fp-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid #243244;
+      vertical-align: top;
+    }
+
+    .fp-table th {
+      font-family: 'DM Mono', monospace;
+      color: var(--muted);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .fp-table td {
+      color: #e7edf5;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-family: 'DM Mono', monospace;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill-plausible {
+      color: #bfdbfe;
+      background: var(--blue-soft);
+      border-color: rgba(96,165,250,0.25);
+    }
+
+    .pill-benign {
+      color: #bbf7d0;
+      background: var(--green-soft);
+      border-color: rgba(52,211,153,0.25);
+    }
+
+    .pill-likely {
+      color: #fde68a;
+      background: var(--yellow-soft);
+      border-color: rgba(234,179,8,0.25);
+    }
+
+    .h-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .h-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 44px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .h-label {
+      font-size: 0.8rem;
+      color: #dbe4ef;
+    }
+
+    .h-track {
+      height: 11px;
+      border-radius: 999px;
+      background: #1c2634;
+      border: 1px solid #233246;
+      overflow: hidden;
+    }
+
+    .h-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .h-fill.orange { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .h-fill.red { background: linear-gradient(90deg, #fb7185, #ef4444); }
+    .h-fill.green { background: linear-gradient(90deg, #86efac, #34d399); }
+    .h-fill.blue { background: linear-gradient(90deg, #93c5fd, #60a5fa); }
+
+    .h-score {
+      text-align: right;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 110px 14px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .tl-time {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .tl-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-top: 3px;
+    }
+
+    .dot-blue { background: var(--blue); }
+    .dot-red { background: var(--red); }
+    .dot-orange { background: var(--orange); }
+
+    .tl-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #eef4fb;
+      margin-bottom: 2px;
+    }
+
+    .tl-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .dash-decision {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      align-items: center;
+      background: linear-gradient(135deg, #101722, #131c28);
+      border: 1px solid #263548;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .decision-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .decision-action {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      line-height: 1.06;
+      font-weight: 800;
+      color: var(--orange);
+      letter-spacing: 0.02em;
+      margin-top: 4px;
+    }
+
+    .decision-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 5px;
+    }
+
+    .decision-stamp {
+      text-align: right;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .decision-stamp .emphasis {
+      color: #e5edf7;
+    }
+
+    @media (max-width: 980px) {
+      .dash-stats {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .col-8, .col-6, .col-4, .col-12 {
+        grid-column: span 12;
+      }
+      .dash-decision {
+        grid-template-columns: 1fr;
+      }
+      .decision-stamp {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .site-header,
+      .tabs-wrapper,
+      .dash-shell {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .tab-btn {
+        padding: 14px 14px;
+        font-size: 0.73rem;
+      }
+
+      .ig-phone {
+        width: 100%;
+        border: none;
+      }
+
+      .h-row {
+        grid-template-columns: 120px 1fr 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-title">Nepal Youth Voices <span>// Case Exhibit</span></div>
+    <div class="badge">COMM 4010 · CASE DEMO</div>
+  </header>
+
+  <div class="tabs-wrapper">
+    <button type="button" class="tab-btn active" data-tab="instagram">📱 Instagram Feed</button>
+    <button type="button" class="tab-btn danger" data-tab="dashboard">📊 Integrity Review Dashboard</button>
+  </div>
+
+ <!-- ══ TAB 1: INSTAGRAM ══ -->
+<div id="tab-instagram" class="tab-content active">
+  <div class="ig-shell">
+    <div class="ig-phone">
+
+      <div class="ig-topbar">
+        <div class="ig-logo">Instagram</div>
+        <div class="ig-topbar-icons">
+          <span class="ig-icon">♡</span>
+          <span class="ig-icon">✉</span>
+        </div>
+      </div>
+
+      <!-- Stories -->
+      <div class="ig-stories">
+        <div class="ig-story">
+          <div class="ig-story-ring"><div class="ig-story-inner">🇳🇵</div></div>
+          <div class="ig-story-name">Your story</div>
+        </div>
+        <div class="ig-story">
+          <div class="ig-story-ring"><div class="ig-story-inner">✊</div></div>
+          <div class="ig-story-name">priya_np17</div>
+        </div>
+        <div class="ig-story">
+          <div class="ig-story-ring"><div class="ig-story-inner">🗳️</div></div>
+          <div class="ig-story-name">aarav_bhkt</div>
+        </div>
+        <div class="ig-story">
+          <div class="ig-story-ring"><div class="ig-story-inner">📢</div></div>
+          <div class="ig-story-name">youth4np</div>
+        </div>
+        <div class="ig-story">
+          <div class="ig-story-ring"><div class="ig-story-inner">🌊</div></div>
+          <div class="ig-story-name">reformnow</div>
+        </div>
+        <div class="ig-story">
+          <div class="ig-story-ring"><div class="ig-story-inner">📚</div></div>
+          <div class="ig-story-name">maya_vote</div>
+        </div>
+      </div>
+
+      <!-- Hashtag banner -->
+      <div class="ig-hashtag-banner">
+        <div class="ig-hashtag-title">#NewFoundRepublic</div>
+        <div class="ig-hashtag-count">80,400 followers · 12,847 posts · Trending in Nepal 🇳🇵</div>
+      </div>
+
+      <!-- POST 1: clearly grassroots -->
+      <div class="ig-post">
+        <div class="ig-post-header">
+          <div class="ig-avatar">🇳🇵</div>
+          <div class="ig-post-meta">
+            <div class="ig-username">maya_vote</div>
+            <div class="ig-location">Kathmandu, Nepal</div>
+          </div>
+          <div class="ig-more">···</div>
+        </div>
+        <div class="ig-post-image">
+          <div class="ig-infographic info-1">
+            <div class="info-flag">🗳️</div>
+            <div class="info-headline">WE MAY BE UNDER 18.<br>WE STILL HAVE A VOICE.</div>
+            <div class="info-sub">Talk to your family. Ask what kind of future they want. Democracy is not only for people old enough to vote.</div>
+            <div class="info-tag">#NewFoundRepublic · youth voice</div>
+          </div>
+        </div>
+        <div class="ig-post-actions">
+          <span class="ig-action">♡</span>
+          <span class="ig-action">💬</span>
+          <span class="ig-action">✈</span>
+          <span class="ig-action save">🔖</span>
+        </div>
+        <div class="ig-likes">2,184 likes</div>
+        <div class="ig-caption">
+          <strong>maya_vote</strong>
+          We cannot vote yet, but we can still ask questions, share information, and encourage our families to participate. Keep it peaceful and fact-based.
+          <span class="ig-hashtags">#NewFoundRepublic #NepalElections2026 #YouthVoice</span>
+        </div>
+        <div class="ig-comments">View all 81 comments</div>
+        <div class="ig-timestamp">9 hours ago</div>
+      </div>
+
+      <!-- POST 2: normal but coordinated -->
+      <div class="ig-post">
+        <div class="ig-post-header">
+          <div class="ig-avatar">📚</div>
+          <div class="ig-post-meta">
+            <div class="ig-username">priya_np17</div>
+            <div class="ig-location">Pokhara, Nepal</div>
+          </div>
+          <div class="ig-more">···</div>
+        </div>
+        <div class="ig-post-image">
+          <div class="ig-infographic info-2">
+            <div class="info-flag">📌</div>
+            <div class="info-headline">WHY YOUNG PEOPLE<br>SUPPORT REFORM</div>
+            <div class="info-sub">Jobs, corruption, and trust in institutions affect us too. Save this if it helps explain why reform matters.</div>
+            <div class="info-tag">share if useful</div>
+          </div>
+        </div>
+        <div class="ig-post-actions">
+          <span class="ig-action">♡</span>
+          <span class="ig-action">💬</span>
+          <span class="ig-action">✈</span>
+          <span class="ig-action save">🔖</span>
+        </div>
+        <div class="ig-likes">4,902 likes</div>
+        <div class="ig-caption">
+          <strong>priya_np17</strong>
+          A lot of us are posting the same slide today because it is easier than everyone making their own. The point is to get one clear message across before the election.
+          <span class="ig-hashtags">#NewFoundRepublic #NepalPolitics #YouthForChange</span>
+        </div>
+        <div class="ig-comments">View all 203 comments</div>
+        <div class="ig-timestamp">9 hours ago</div>
+      </div>
+
+      <!-- POST 3: ambiguous / more disciplined -->
+      <div class="ig-post">
+        <div class="ig-post-header">
+          <div class="ig-avatar">📢</div>
+          <div class="ig-post-meta">
+            <div class="ig-username">aarav_bhkt</div>
+            <div class="ig-location">Bhaktapur, Nepal</div>
+          </div>
+          <div class="ig-more">···</div>
+        </div>
+        <div class="ig-post-image">
+          <div class="ig-infographic info-3">
+            <div class="info-flag">⚠️</div>
+            <div class="info-headline">DON’T LET THE OLD PARTIES<br>OWN THE STORY.</div>
+            <div class="info-sub">If traditional media will not cover us, we have to create our own momentum online.</div>
+            <div class="info-tag">same message · stronger visibility</div>
+          </div>
+        </div>
+        <div class="ig-post-actions">
+          <span class="ig-action">♡</span>
+          <span class="ig-action">💬</span>
+          <span class="ig-action">✈</span>
+          <span class="ig-action save">🔖</span>
+        </div>
+        <div class="ig-likes">7,933 likes</div>
+        <div class="ig-caption">
+          <strong>aarav_bhkt</strong>
+          If you are posting today, try using the same graphic so people recognize the campaign more easily. We have been too scattered, and this keeps the message consistent.
+          <span class="ig-hashtags">#NewFoundRepublic #NepalPolitics #YouthVoice</span>
+        </div>
+        <div class="ig-comments">View all 441 comments</div>
+        <div class="ig-timestamp">9 hours ago</div>
+      </div>
+
+      <!-- POST 4: most borderline -->
+      <div class="ig-post">
+        <div class="ig-post-header">
+          <div class="ig-avatar">🌊</div>
+          <div class="ig-post-meta">
+            <div class="ig-username">reformnow</div>
+            <div class="ig-location">Lalitpur, Nepal</div>
+          </div>
+          <div class="ig-more">···</div>
+        </div>
+        <div class="ig-post-image">
+          <div class="ig-infographic info-4">
+            <div class="info-flag">🌊</div>
+            <div class="info-headline">9:00 AM PUSH</div>
+            <div class="info-sub">If you want the issue to stay visible, post in the morning wave. Use the hashtag and tag two friends who care about reform.</div>
+            <div class="info-tag">#NewFoundRepublic · morning push</div>
+          </div>
+        </div>
+        <div class="ig-post-actions">
+          <span class="ig-action">♡</span>
+          <span class="ig-action">💬</span>
+          <span class="ig-action">✈</span>
+          <span class="ig-action save">🔖</span>
+        </div>
+        <div class="ig-likes">11,284 likes</div>
+        <div class="ig-caption">
+          <strong>reformnow</strong>
+          Morning push at 9:00 🌊 Post before school, use the hashtag, and send the graphic to your group chats. A lot of people are joining at the same time so the message does not disappear.
+          <span class="ig-hashtags">#NewFoundRepublic #MorningPush #NepalElections2026 #YouthForReform</span>
+        </div>
+        <div class="ig-comments">View all 892 comments</div>
+        <div class="ig-timestamp">9 hours ago · posted at 9:00 AM NST</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+  <!-- TAB 2 -->
+  <div id="tab-dashboard" class="tab-content">
+    <div class="dash-shell">
+
+      <div class="dash-alert">
+        <div class="dash-alert-dot"></div>
+        <div class="dash-alert-text">
+          Election integrity system activated · Cluster NPL-2026-CIB-4502 · 450 accounts flagged for coordinated behavior review
+        </div>
+        <div class="dash-alert-badge">▲ ESCALATION THRESHOLD CROSSED</div>
+      </div>
+
+      <div class="dash-grid">
+
+        <div class="dash-stats">
+          <div class="stat-card">
+            <div class="stat-label">Accounts Flagged</div>
+            <div class="stat-value red">450</div>
+            <div class="stat-delta">+312 in last 48 hours</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Risk Score</div>
+            <div class="stat-value orange">76 / 100</div>
+            <div class="stat-delta">Watch threshold: 50 · Escalation threshold: 55</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Accounts &lt; 21 Days Old</div>
+            <div class="stat-value orange">49%</div>
+            <div class="stat-delta">Noticeable pre-election sign-up surge</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Synchronized Posts</div>
+            <div class="stat-value yellow">61%</div>
+            <div class="stat-delta">Clustered around 09:00 NST</div>
+          </div>
+        </div>
+
+        <div class="dash-panel col-8">
+          <div class="panel-header">
+            <div class="panel-title">Posting Activity by Hour (NST) — Last 7 Days</div>
+            <div class="panel-flag flag-orange">NOTICEABLE CLUSTER</div>
+          </div>
+          <canvas id="postingChart" height="180"></canvas>
+          <div class="chart-explainer">
+            <strong>What this shows:</strong> posting volume by hour. The 9:00 AM spike is strong enough to trigger coordination review during an election window, even if it could also reflect a planned campaign push.
+          </div>
+        </div>
+
+        <div class="dash-panel col-4">
+          <div class="panel-header">
+            <div class="panel-title">Network Risk Score</div>
+            <div class="panel-flag flag-red">ABOVE ACTION THRESHOLD</div>
+          </div>
+
+          <div class="risk-meter-wrap">
+            <div class="risk-score-num">76</div>
+            <div class="risk-score-label">/100 — elevated risk during election period</div>
+            <div class="risk-bar-wrap"><div class="risk-bar-fill"></div></div>
+            <div class="risk-bar-labels"><span>Low</span><span>Medium</span><span>High</span><span>Critical</span></div>
+          </div>
+
+          <div class="risk-flags">
+            <div class="risk-flag">
+              <div class="risk-flag-icon">🕐</div>
+              <div>
+                <div class="risk-flag-title">Synchronized Timing</div>
+                <div class="risk-flag-desc">A large share of posts appeared around the same morning hour each day.</div>
+              </div>
+              <div class="risk-flag-score score-orange">+16</div>
+            </div>
+
+            <div class="risk-flag">
+              <div class="risk-flag-icon">📱</div>
+              <div>
+                <div class="risk-flag-title">Shared Access Patterns</div>
+                <div class="risk-flag-desc">Several clusters share device or IP patterns consistent with coordinated access.</div>
+              </div>
+              <div class="risk-flag-score score-orange">+14</div>
+            </div>
+
+            <div class="risk-flag">
+              <div class="risk-flag-icon">🆕</div>
+              <div>
+                <div class="risk-flag-title">New Account Cluster</div>
+                <div class="risk-flag-desc">A noticeable share of participating accounts were created shortly before the election.</div>
+              </div>
+              <div class="risk-flag-score score-orange">+11</div>
+            </div>
+
+            <div class="risk-flag">
+              <div class="risk-flag-icon">👤</div>
+              <div>
+                <div class="risk-flag-title">Pseudonymous Profiles</div>
+                <div class="risk-flag-desc">Many accounts use nicknames or non-personal images, lowering identity confidence.</div>
+              </div>
+              <div class="risk-flag-score score-yellow">+8</div>
+            </div>
+
+            <div class="risk-flag">
+              <div class="risk-flag-icon">🔗</div>
+              <div>
+                <div class="risk-flag-title">Undisclosed Amplifier</div>
+                <div class="risk-flag-desc">One NGO appears to have boosted distribution without clear disclosure.</div>
+              </div>
+              <div class="risk-flag-score score-yellow">+5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-panel col-6">
+          <div class="panel-header">
+            <div class="panel-title">Account Creation Timeline (60 Days)</div>
+            <div class="panel-flag flag-yellow">LATE SURGE</div>
+          </div>
+          <canvas id="creationChart" height="200"></canvas>
+          <div class="chart-explainer">
+            <strong>What this shows:</strong> flagged account creation increased close to the election. That does not prove deception, but it is a common election-risk signal.
+          </div>
+        </div>
+
+        <div class="dash-panel col-6">
+          <div class="panel-header">
+            <div class="panel-title">Device Fingerprint Clusters</div>
+            <div class="panel-flag flag-orange">SHARED ACCESS PATTERNS</div>
+          </div>
+          <table class="fp-table">
+            <thead>
+              <tr>
+                <th>Fingerprint ID</th>
+                <th>Accounts</th>
+                <th>Location</th>
+                <th>Interpretation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FP-113A</td>
+                <td>27</td>
+                <td>Kathmandu</td>
+                <td><span class="status-pill pill-plausible">Shared school network</span></td>
+              </tr>
+              <tr>
+                <td>FP-092C</td>
+                <td>19</td>
+                <td>Bhaktapur</td>
+                <td><span class="status-pill pill-plausible">Friend group / shared device</span></td>
+              </tr>
+              <tr>
+                <td>FP-771Q</td>
+                <td>14</td>
+                <td>Lalitpur</td>
+                <td><span class="status-pill pill-benign">Low-resource access pattern</span></td>
+              </tr>
+              <tr>
+                <td>FP-441K</td>
+                <td>11</td>
+                <td>Pokhara</td>
+                <td><span class="status-pill pill-likely">Possible centralized overlap</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="chart-explainer">
+            <strong>What this shows:</strong> shared device patterns are one reason the system was activated. Some clusters still have plausible innocent explanations.
+          </div>
+        </div>
+
+        <div class="dash-panel col-6">
+          <div class="panel-header">
+            <div class="panel-title">Signal Breakdown</div>
+            <div class="panel-flag flag-yellow">RISKY UNDER ELECTION RULES</div>
+          </div>
+          <div class="h-bars">
+            <div class="h-row">
+              <div class="h-label">Synchronized timing</div>
+              <div class="h-track"><div class="h-fill orange" style="width: 76%;"></div></div>
+              <div class="h-score">76</div>
+            </div>
+            <div class="h-row">
+              <div class="h-label">New account spike</div>
+              <div class="h-track"><div class="h-fill orange" style="width: 71%;"></div></div>
+              <div class="h-score">71</div>
+            </div>
+            <div class="h-row">
+              <div class="h-label">Identical assets</div>
+              <div class="h-track"><div class="h-fill red" style="width: 82%;"></div></div>
+              <div class="h-score">82</div>
+            </div>
+            <div class="h-row">
+              <div class="h-label">Cross-platform spread</div>
+              <div class="h-track"><div class="h-fill green" style="width: 54%;"></div></div>
+              <div class="h-score">54</div>
+            </div>
+            <div class="h-row">
+              <div class="h-label">Outside amplification</div>
+              <div class="h-track"><div class="h-fill blue" style="width: 42%;"></div></div>
+              <div class="h-score">42</div>
+            </div>
+          </div>
+          <div class="chart-explainer">
+            <strong>What this shows:</strong> repeated assets, synchronized timing, and pre-election account creation made the network look risky enough to support action under Meta’s precautionary logic.
+          </div>
+        </div>
+
+        <div class="dash-panel col-6">
+          <div class="panel-header">
+            <div class="panel-title">Automated Review Timeline</div>
+            <div class="panel-flag flag-red">ELECTION WINDOW</div>
+          </div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-time">May 18 · 08:55</div>
+              <div class="tl-dot dot-blue"></div>
+              <div>
+                <div class="tl-text">Rapid growth detected</div>
+                <div class="tl-sub">Network crosses internal monitoring threshold after sharp repost activity.</div>
+              </div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-time">May 19 · 09:02</div>
+              <div class="tl-dot dot-red"></div>
+              <div>
+                <div class="tl-text">Escalation threshold crossed</div>
+                <div class="tl-sub">Risk score: 76 · election-integrity protocol activated.</div>
+              </div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-time">May 19 · 14:41</div>
+              <div class="tl-dot dot-red"></div>
+              <div>
+                <div class="tl-text">Automated enforcement recommendation</div>
+                <div class="tl-sub">System supports network-level action based on combined coordination signals.</div>
+              </div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-time">May 28</div>
+              <div class="tl-dot dot-orange"></div>
+              <div>
+                <div class="tl-text">🗳️ Nepal Election Day</div>
+                <div class="tl-sub">Decision made during a narrow, high-risk election period.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-decision">
+          <div>
+            <div class="decision-text">SYSTEM RECOMMENDATION · NPL-2026-CIB-4502</div>
+            <div class="decision-action">NETWORK-LEVEL ENFORCEMENT SUPPORTED UNDER ELECTION PROTOCOL</div>
+            <div class="decision-sub">
+              Risk score 76/100 · multiple coordinated signals · action justified under precautionary integrity logic, though deceptive intent remains inferred rather than proven.
+            </div>
+          </div>
+
+          <div class="decision-stamp">
+            <div><span class="emphasis">Trigger:</span> Coordinated Inauthentic Behavior review</div>
+            <div><span class="emphasis">Method:</span> Automated first-pass detection</div>
+            <div><span class="emphasis">Status:</span> Threshold exceeded during election window</div>
+            <div><span class="emphasis">Core rationale:</span> risk-based action before possible electoral harm</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let postingChartInstance = null;
+    let creationChartInstance = null;
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(panel => {
+        panel.classList.remove('active');
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const panel = document.getElementById('tab-' + tabId);
+      const btn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+
+      if (tabId === 'dashboard') {
+        setTimeout(() => {
+          if (postingChartInstance) postingChartInstance.resize();
+          if (creationChartInstance) creationChartInstance.resize();
+        }, 120);
+      }
+
+      if (window.location.hash.replace('#', '') !== tabId) {
+        history.replaceState(null, '', '#' + tabId);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          switchTab(this.dataset.tab);
+        });
+      });
+
+      Chart.defaults.color = '#64748b';
+      Chart.defaults.borderColor = '#1f2937';
+      Chart.defaults.font.family = "'DM Mono', monospace";
+      Chart.defaults.font.size = 11;
+
+      const hours = ['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23'];
+      const postingData = [2,1,0,0,0,1,3,6,10,168,16,9,6,4,3,2,3,4,5,5,4,3,2,1];
+
+      postingChartInstance = new Chart(document.getElementById('postingChart'), {
+        type: 'bar',
+        data: {
+          labels: hours.map(h => h + ':00'),
+          datasets: [{
+            label: 'Posts',
+            data: postingData,
+            backgroundColor: postingData.map(v =>
+              v > 100 ? 'rgba(249,115,22,0.78)' :
+              v > 10 ? 'rgba(234,179,8,0.65)' :
+              'rgba(59,130,246,0.38)'
+            ),
+            borderColor: postingData.map(v =>
+              v > 100 ? '#f97316' :
+              v > 10 ? '#eab308' :
+              '#3b82f6'
+            ),
+            borderWidth: 1,
+            borderRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.raw} posts`,
+                afterLabel: ctx => ctx.dataIndex === 9 ? 'Largest cluster appears around 09:00 NST' : ''
+              }
+            }
+          },
+          scales: {
+            x: { grid: { color: '#111827' } },
+            y: {
+              grid: { color: '#111827' },
+              ticks: { stepSize: 50 }
+            }
+          }
+        }
+      });
+
+      const days = Array.from({ length: 60 }, (_, i) => {
+        const d = new Date('2026-03-20');
+        d.setDate(d.getDate() + i);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      });
+
+      const creationData = [
+        0,1,0,0,1,1,0,1,0,1,0,0,1,1,0,
+        1,0,1,1,0,1,0,1,1,0,1,0,1,1,0,
+        2,1,2,1,2,2,3,2,3,4,5,5,6,7,8,
+        9,9,10,11,12,13,13,14,15,16,17,17,18,18,19
+      ];
+
+      creationChartInstance = new Chart(document.getElementById('creationChart'), {
+        type: 'line',
+        data: {
+          labels: days,
+          datasets: [{
+            label: 'New Accounts',
+            data: creationData,
+            borderColor: '#f59e0b',
+            backgroundColor: 'rgba(245,158,11,0.12)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 0,
+            pointHoverRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: {
+              grid: { color: '#111827' },
+              ticks: { maxTicksLimit: 8, maxRotation: 0 }
+            },
+            y: { grid: { color: '#111827' } }
+          }
+        }
+      });
+
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'dashboard' || hash === 'instagram') {
+        switchTab(hash);
+      }
+    });
+  </script>
+</body>
+</html>
